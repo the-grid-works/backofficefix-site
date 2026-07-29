@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BackofficeFix | Data cleanup, reporting, and workflow fixes for small businesses</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BackofficeFix cleans up messy spreadsheets, builds simple reporting dashboards, and automates repetitive back-office tasks for small businesses. Fixed price, free sample before you pay.">
+<style>
+  :root{
+    --ink:#2e2620;
+    --brown:#6b5c4f;
+    --accent:#c1440e;
+    --accent-dark:#9c3609;
+    --accent-light:#fbe6da;
+    --cream:#fdf8f0;
+    --card:#ffffff;
+    --border:#ecdfd0;
+    --ok:#2f7d55;
+    --bad:#c1440e;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  a{color:var(--accent);}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  header.site{
+    border-bottom:1px solid var(--border);
+    background:rgba(253,248,240,0.92);
+    backdrop-filter:blur(6px);
+    position:sticky;
+    top:0;
+    z-index:50;
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{
+    font-weight:800;
+    font-size:19px;
+    color:var(--ink);
+    text-decoration:none;
+  }
+  .brand span{color:var(--accent);}
+  nav.links a{
+    margin-left:22px;
+    color:var(--ink);
+    text-decoration:none;
+    font-size:15px;
+  }
+  nav.links a:hover{color:var(--accent);}
+
+  .btn{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    padding:13px 26px;
+    border-radius:7px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:15px;
+    border:1px solid var(--accent);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{background:var(--accent-dark);transform:translateY(-1px);}
+  .btn.secondary{
+    background:transparent;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    margin-left:12px;
+  }
+  .btn.secondary:hover{background:var(--accent-light);}
+
+  section{padding:64px 0;}
+  section.alt{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+
+  h2.section-title{
+    font-size:27px;
+    margin:0 0 8px;
+  }
+  p.section-sub{
+    color:var(--brown);
+    margin:0 0 40px;
+    max-width:620px;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:none;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:64px 0 32px;
+  }
+  .hero-top{
+    text-align:left;
+    max-width:760px;
+    margin:0 0 40px;
+  }
+  .hero h1{
+    font-size:clamp(28px, 4.2vw, 42px);
+    line-height:1.25;
+    margin:0 0 18px;
+  }
+  .hero p.lead{
+    font-size:18px;
+    color:var(--brown);
+    max-width:600px;
+    margin:0 0 30px;
+  }
+
+  .slider-wrap{
+    position:relative;
+    width:100%;
+    max-width:920px;
+    margin:0 auto;
+    border-radius:14px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    box-shadow:0 18px 40px -20px rgba(46,38,32,.35);
+    background:#fff;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .slider-labels{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 20px 0;
+  }
+  .slider-labels span{
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:4px 10px;
+    border-radius:5px;
+  }
+  .slider-labels .before-tag{color:#8a3210;background:#fbe6da;}
+  .slider-labels .after-tag{color:#1f5c3c;background:#e2f2e9;}
+
+  .slider-stage{
+    position:relative;
+    height:400px;
+    margin:14px 20px 8px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    cursor:ew-resize;
+  }
+  .slide-panel{
+    position:absolute;
+    top:0;left:0;right:0;bottom:0;
+    padding:18px;
+    overflow:auto;
+  }
+  .slide-panel.after{
+    clip-path: inset(0 0 0 50%);
+  }
+  .panel-heading{
+    font-size:12px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    margin-bottom:10px;
+  }
+  .before .panel-heading{color:var(--bad);}
+  .after .panel-heading{color:var(--ok);}
+
+  table.demo-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+  }
+  table.demo-table th{
+    text-align:left;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    color:var(--brown);
+    padding:6px 8px;
+    border-bottom:1px solid var(--border);
+  }
+  table.demo-table td{
+    padding:7px 8px;
+    border-bottom:1px solid #f2ece1;
+    vertical-align:top;
+  }
+  .before table.demo-table td, .before table.demo-table th{
+    font-family: "Comic Sans MS", "Courier New", monospace;
+  }
+  .before tr.dupe td{background:#fdeee6;}
+  .before tr.dupe td:first-child::before{
+    content:"⚠ ";
+    color:var(--bad);
+  }
+  .before .messy1{color:#7a2f0e;font-weight:700;}
+  .before .messy2{font-style:italic;color:#555;}
+  .before .missing{color:#b23;font-weight:700;}
+  .after tr td{color:var(--ink);}
+  .after .flag-ok{color:var(--ok);font-size:11px;font-weight:700;}
+
+  .handle{
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:50%;
+    width:0;
+    z-index:5;
+    pointer-events:none;
+  }
+  .handle-line{
+    position:absolute;
+    top:0;bottom:0;
+    left:-1px;
+    width:2px;
+    background:var(--accent);
+  }
+  .handle-grip{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+    box-shadow:0 6px 16px -4px rgba(0,0,0,.4);
+    pointer-events:auto;
+    cursor:ew-resize;
+  }
+  .slider-caption{
+    text-align:center;
+    font-size:13px;
+    color:var(--brown);
+    padding:0 20px 18px;
+  }
+  .slider-caption strong{color:var(--ink);}
+
+  /* ---------- services / mess panels ---------- */
+  .services{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .service-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:26px 22px;
+  }
+  .service-card h3{
+    margin:0 0 6px;
+    font-size:19px;
+  }
+  .service-card .price{
+    color:var(--accent);
+    font-weight:800;
+    font-size:16px;
+    margin-bottom:10px;
+  }
+  .service-card p{
+    color:var(--brown);
+    font-size:14.5px;
+    margin:0 0 16px;
+  }
+  .mini-ba{
+    display:flex;
+    gap:8px;
+    border-top:1px dashed var(--border);
+    padding-top:14px;
+  }
+  .mini-col{
+    flex:1;
+    border-radius:8px;
+    padding:10px;
+    font-size:11px;
+  }
+  .mini-col .mini-tag{
+    display:block;
+    font-size:10px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    margin-bottom:6px;
+  }
+  .mini-before{background:#fbe6da;}
+  .mini-before .mini-tag{color:var(--bad);}
+  .mini-after{background:#e2f2e9;}
+  .mini-after .mini-tag{color:var(--ok);}
+  .mini-row{
+    height:9px;
+    border-radius:3px;
+    margin-bottom:5px;
+    background:#e7ddce;
+  }
+  .mini-before .mini-row:nth-child(2){width:70%;background:#f0c8ad;}
+  .mini-before .mini-row:nth-child(3){width:95%;background:#f0c8ad;}
+  .mini-before .mini-row:nth-child(4){width:55%;background:#e79d6d;}
+  .mini-after .mini-row{background:#bfe3cd;}
+  .mini-after .mini-row:nth-child(2){width:80%;}
+  .mini-after .mini-row:nth-child(3){width:80%;}
+  .mini-after .mini-row:nth-child(4){width:80%;}
+
+  /* ---------- how it works ---------- */
+  .steps-wrap{position:relative;}
+  .progress-track{
+    position:relative;
+    height:6px;
+    background:var(--border);
+    border-radius:6px;
+    margin:0 0 40px;
+    max-width:760px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    position:absolute;
+    top:0;left:0;bottom:0;
+    width:0%;
+    background:var(--accent);
+    border-radius:6px;
+    transition:width 1.4s ease;
+  }
+  .progress-track.in .progress-fill{width:100%;}
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .step{
+    position:relative;
+  }
+  .step .num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:var(--ink);
+    color:#fff;
+    font-weight:800;
+    font-size:15px;
+    margin-bottom:14px;
+  }
+  .step h3{
+    margin:0 0 6px;
+    font-size:17px;
+  }
+  .step p{
+    color:var(--brown);
+    font-size:14.5px;
+    margin:0;
+  }
+
+  /* ---------- proof ---------- */
+  .proof-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+  }
+  .proof-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:26px;
+    display:flex;
+    flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .proof-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 30px -18px rgba(46,38,32,.4);
+  }
+  .proof-card h3{
+    margin:0 0 8px;
+    font-size:18px;
+  }
+  .proof-card p{
+    color:var(--brown);
+    font-size:14.5px;
+    flex-grow:1;
+  }
+  .proof-card .btn{
+    align-self:flex-start;
+    margin-top:14px;
+  }
+  .demo-tag{
+    display:inline-block;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:var(--accent-light);
+    padding:3px 9px;
+    border-radius:4px;
+    margin-bottom:10px;
+    width:fit-content;
+  }
+
+  /* ---------- contact ---------- */
+  .contact-box{
+    background:var(--ink);
+    color:#fff;
+    border-radius:14px;
+    padding:46px 40px;
+    text-align:center;
+  }
+  .contact-box h2{
+    margin:0 0 10px;
+    font-size:26px;
+    color:#fff;
+  }
+  .contact-box p{
+    color:#d8cfc3;
+    margin:0 0 24px;
+    font-size:16px;
+  }
+  .contact-box a.email-link{
+    color:#fff;
+    font-weight:800;
+    font-size:20px;
+    text-decoration:none;
+    border-bottom:2px solid var(--accent);
+  }
+  .contact-box .btn{
+    margin-top:20px;
+  }
+
+  footer.site{
+    padding:28px 0 40px;
+    text-align:center;
+    color:var(--brown);
+    font-size:13px;
+  }
+
+  @media (max-width: 760px){
+    .services,.steps,.proof-grid{grid-template-columns:1fr;}
+    nav.links{display:none;}
+    .btn.secondary{margin-left:0;margin-top:10px;display:block;width:fit-content;}
+    .slider-stage{height:520px;}
+    .mini-ba{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="brand">Backoffice<span>Fix</span></a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#proof">Samples</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1>Your spreadsheets are a mess and your reports take too long. We fix both, fast.</h1>
+        <p class="lead">BackofficeFix cleans up messy data, builds a simple dashboard you can actually check in two minutes, and sets up small automations so you stop doing the same task twice.</p>
+        <a href="#contact" class="btn">Send us your data</a>
+        <a href="#proof" class="btn secondary">See a sample first</a>
+      </div>
+
+      <div class="slider-wrap reveal">
+        <div class="slider-labels">
+          <span class="before-tag">Before</span>
+          <span class="after-tag">After</span>
+        </div>
+        <div class="slider-stage" id="sliderStage">
+          <div class="slide-panel before">
+            <div class="panel-heading">Customer list, as it came in (demo data)</div>
+            <table class="demo-table">
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Phone</th><th>Company</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="messy1">jon smith</td><td class="messy2">jsmith@gmial.com</td><td>4045551212</td><td class="missing">???</td></tr>
+                <tr class="dupe"><td>Jon Smith</td><td>jsmith@gmial.com</td><td>(404) 555-1212</td><td>ACE Plumbing</td></tr>
+                <tr><td class="messy1">MARIA GARCIA</td><td class="messy2">m.garcia@</td><td class="missing">no phone</td><td>garcia LLC</td></tr>
+                <tr><td class="messy1">Dave T.</td><td>dave@northsidehvac.com</td><td>404.555.9981</td><td class="messy2">northside hvac inc</td></tr>
+                <tr class="dupe"><td>dave t</td><td>dave@northsidehvac.com</td><td>4045559981</td><td>Northside HVAC</td></tr>
+                <tr><td class="messy1">S. Nguyen</td><td class="missing">n/a</td><td>770-555-4420</td><td>nguyen auto detail</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="slide-panel after">
+            <div class="panel-heading">Same list, cleaned up (demo data)</div>
+            <table class="demo-table">
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Phone</th><th>Company</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Jon Smith</td><td>jsmith@gmail.com</td><td>(404) 555-1212</td><td>ACE Plumbing <span class="flag-ok">merged dupe</span></td></tr>
+                <tr><td>Maria Garcia</td><td>m.garcia@garcialaw.com</td><td>(678) 555-0110</td><td>Garcia LLC <span class="flag-ok">phone found</span></td></tr>
+                <tr><td>Dave Torres</td><td>dave@northsidehvac.com</td><td>(404) 555-9981</td><td>Northside HVAC Inc <span class="flag-ok">merged dupe</span></td></tr>
+                <tr><td>S. Nguyen</td><td>s.nguyen@nguyenautodetail.com</td><td>(770) 555-4420</td><td>Nguyen Auto Detail <span class="flag-ok">email found</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="handle" id="handle">
+            <div class="handle-line"></div>
+            <div class="handle-grip">&#8596;</div>
+          </div>
+        </div>
+        <div class="slider-caption">Drag the handle. This is what actually happens to a contact list before it lands in your CRM. <strong>Sample data, built to show the kind of fix we do.</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="alt">
+    <div class="wrap">
+      <h2 class="section-title reveal">What we fix</h2>
+      <p class="section-sub reveal">Three services, each a fixed price and a fixed scope. No hourly billing surprises.</p>
+      <div class="services">
+        <div class="service-card reveal">
+          <h3>Data Cleanup</h3>
+          <div class="price">$500 to $900</div>
+          <p>Send us your contact list, customer database, or product catalog, however messy it is. We dedupe it, fix the formatting, catch the typos and bad entries, and hand back a clean file you can actually trust and use.</p>
+          <div class="mini-ba">
+            <div class="mini-col mini-before">
+              <span class="mini-tag">Before</span>
+              <div class="mini-row"></div><div class="mini-row"></div><div class="mini-row"></div>
+            </div>
+            <div class="mini-col mini-after">
+              <span class="mini-tag">After</span>
+              <div class="mini-row"></div><div class="mini-row"></div><div class="mini-row"></div>
+            </div>
+          </div>
+        </div>
+        <div class="service-card reveal">
+          <h3>Reporting Build</h3>
+          <div class="price">$700 to $1,200</div>
+          <p>We build you a simple dashboard that shows what's actually happening in your business: jobs done, money coming in, where your leads come from. No more piecing it together from five different tabs every week.</p>
+          <div class="mini-ba">
+            <div class="mini-col mini-before">
+              <span class="mini-tag">Before</span>
+              <div class="mini-row"></div><div class="mini-row"></div><div class="mini-row"></div>
+            </div>
+            <div class="mini-col mini-after">
+              <span class="mini-tag">After</span>
+              <div class="mini-row"></div><div class="mini-row"></div><div class="mini-row"></div>
+            </div>
+          </div>
+        </div>
+        <div class="service-card reveal">
+          <h3>Workflow Automation</h3>
+          <div class="price">$800 to $1,500</div>
+          <p>If you're doing the same manual task over and over, entering data twice, copying numbers between tools, we set up something that does it for you. Less busywork, fewer mistakes.</p>
+          <div class="mini-ba">
+            <div class="mini-col mini-before">
+              <span class="mini-tag">Before</span>
+              <div class="mini-row"></div><div class="mini-row"></div><div class="mini-row"></div>
+            </div>
+            <div class="mini-col mini-after">
+              <span class="mini-tag">After</span>
+              <div class="mini-row"></div><div class="mini-row"></div><div class="mini-row"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <div class="wrap">
+      <h2 class="section-title reveal">How it works</h2>
+      <p class="section-sub reveal">Three steps, and you see real work before you spend a dollar.</p>
+      <div class="steps-wrap">
+        <div class="progress-track reveal" id="progressTrack">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="num">1</div>
+            <h3>Send us the mess</h3>
+            <p>A spreadsheet, a client list, whatever's giving you a headache. Takes five minutes.</p>
+          </div>
+          <div class="step reveal">
+            <div class="num">2</div>
+            <h3>We send back a free sample</h3>
+            <p>A real piece of your data or report, fixed, so you can see exactly what you'd be getting before you spend a dollar.</p>
+          </div>
+          <div class="step reveal">
+            <div class="num">3</div>
+            <h3>You approve, we finish the rest</h3>
+            <p>Like what you see? We complete the full job on a fixed price and timeline, no surprises.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof" class="alt">
+    <div class="wrap">
+      <h2 class="section-title reveal">See it in action</h2>
+      <p class="section-sub reveal">Two examples so you're not just taking our word for it. Both use invented sample data built to show the kind of work we do.</p>
+      <div class="proof-grid">
+        <div class="proof-card reveal">
+          <span class="demo-tag">Demo</span>
+          <h3>A real before-and-after cleanup</h3>
+          <p>A genuinely messy small-business contact list (duplicates, typos, missing info, the usual) cleaned up start to finish, with notes on what was wrong and roughly how much time it would have taken to fix by hand.</p>
+          <a href="../sample-cleanup.html" class="btn secondary">View the cleanup sample</a>
+        </div>
+        <div class="proof-card reveal">
+          <span class="demo-tag">Demo</span>
+          <h3>A working sample dashboard</h3>
+          <p>The kind of simple, clear reporting view we'd build for your business: jobs, revenue, and lead sources on one screen, using sample numbers so you can see exactly how it looks and feels.</p>
+          <a href="../sample-dashboard.html" class="btn secondary">View the dashboard sample</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <h2>Get in touch</h2>
+        <p>Send us a note and tell us what's driving you crazy right now. We'll get back to you with next steps.</p>
+        <a href="mailto:hello@backofficefix.com" class="email-link">hello@backofficefix.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    &copy; 2026 BackofficeFix. Fixed-price data cleanup, reporting, and workflow automation for small businesses.
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- before/after slider ----
+  var stage = document.getElementById('sliderStage');
+  var handle = document.getElementById('handle');
+  var afterPanel = stage.querySelector('.slide-panel.after');
+  var dragging = false;
+
+  function setPosition(clientX){
+    var rect = stage.getBoundingClientRect();
+    var x = clientX - rect.left;
+    var pct = Math.min(Math.max(x / rect.width, 0), 1) * 100;
+    handle.style.left = pct + '%';
+    afterPanel.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+  }
+
+  stage.addEventListener('mousedown', function(e){
+    dragging = true;
+    setPosition(e.clientX);
+  });
+  window.addEventListener('mousemove', function(e){
+    if(!dragging) return;
+    setPosition(e.clientX);
+  });
+  window.addEventListener('mouseup', function(){ dragging = false; });
+
+  stage.addEventListener('touchstart', function(e){
+    dragging = true;
+    setPosition(e.touches[0].clientX);
+  }, {passive:true});
+  stage.addEventListener('touchmove', function(e){
+    if(!dragging) return;
+    setPosition(e.touches[0].clientX);
+  }, {passive:true});
+  stage.addEventListener('touchend', function(){ dragging = false; });
+
+  // click-to-jump on the handle grip too
+  handle.addEventListener('mousedown', function(e){ dragging = true; e.stopPropagation(); });
+
+  // ---- scroll reveal ----
+  var revealEls = document.querySelectorAll('.reveal');
+  var progressTrack = document.getElementById('progressTrack');
+
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+
+</body>
+</html>
