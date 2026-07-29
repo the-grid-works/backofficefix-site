@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sample: Contact List Cleanup | BackofficeFix</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A before-and-after look at a data cleanup: a messy small-business contact list fixed up, with the honest numbers on what changed.">
+<style>
+  :root{
+    --navy:#1c2b3a;
+    --slate:#5b6b79;
+    --teal:#1f7a6c;
+    --teal-light:#e7f3f1;
+    --bg:#fbfbfa;
+    --card:#ffffff;
+    --border:#e3e8ec;
+    --coral:#c0503b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+    background:var(--bg);
+    color:var(--navy);
+    line-height:1.6;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+
+  .demo-bar{
+    background:#0d1b24;
+    color:#cfd8de;
+    font-size:13px;
+    padding:10px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .demo-bar a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    border-bottom:1px solid #1f9d8e;
+  }
+
+  header.page{
+    padding:48px 0 8px;
+  }
+  .demo-tag{
+    display:inline-block;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    color:var(--teal);
+    background:var(--teal-light);
+    padding:3px 9px;
+    border-radius:4px;
+    margin-bottom:14px;
+  }
+  h1{
+    font-size:30px;
+    margin:0 0 10px;
+  }
+  p.lead{
+    color:var(--slate);
+    font-size:17px;
+    max-width:640px;
+  }
+
+  section{padding:32px 0;}
+  h2{font-size:20px;margin:0 0 14px;}
+
+  .stat-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-bottom:8px;
+  }
+  .stat-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 20px;
+    text-align:center;
+  }
+  .stat-card .value{
+    font-size:26px;
+    font-weight:700;
+    color:var(--teal);
+  }
+  .stat-card .label{
+    font-size:13px;
+    color:var(--slate);
+    margin-top:4px;
+  }
+
+  ul.findings{
+    padding-left:20px;
+    color:var(--navy);
+  }
+  ul.findings li{
+    margin-bottom:8px;
+  }
+
+  .table-scroll{
+    overflow-x:auto;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--card);
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    white-space:nowrap;
+  }
+  th,td{
+    text-align:left;
+    padding:8px 10px;
+    border-bottom:1px solid var(--border);
+  }
+  th{
+    background:#f4f6f8;
+    color:var(--slate);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+  }
+  .before-label{color:var(--coral);font-weight:700;}
+  .after-label{color:var(--teal);font-weight:700;}
+
+  .steps-list{
+    counter-reset:step;
+    padding-left:0;
+    list-style:none;
+  }
+  .steps-list li{
+    position:relative;
+    padding-left:38px;
+    margin-bottom:14px;
+  }
+  .steps-list li::before{
+    counter-increment:step;
+    content:counter(step);
+    position:absolute;
+    left:0;top:0;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--navy);
+    color:#fff;
+    font-size:13px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .note{
+    background:var(--teal-light);
+    border-radius:8px;
+    padding:16px 18px;
+    color:var(--navy);
+    font-size:14px;
+  }
+
+  .cta{
+    text-align:center;
+    padding:44px 0 60px;
+  }
+  .btn{
+    display:inline-block;
+    background:var(--teal);
+    color:#fff;
+    padding:13px 26px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:15px;
+  }
+  .btn:hover{background:#175f54;}
+
+  footer.site{
+    padding:28px 0 40px;
+    text-align:center;
+    color:var(--slate);
+    font-size:13px;
+    border-top:1px solid var(--border);
+  }
+
+  @media (max-width:700px){
+    .stat-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <span>This is a demo sample built from invented data, not a real client. It shows the kind of cleanup we do.</span>
+  <a href="index.html">&larr; Back to BackofficeFix</a>
+</div>
+
+<div class="wrap">
+
+  <header class="page">
+    <span class="demo-tag">Demo</span>
+    <h1>Before &amp; after: a customer contact list cleanup</h1>
+    <p class="lead">Sample business: a local home services company (lawn care and landscaping) with a customer list built up over a few years through referrals, yard signs, and Google. All names and details below are invented for this demo. No real customer data was used.</p>
+  </header>
+
+  <section>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="value">200</div>
+        <div class="label">rows in the original list</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">180</div>
+        <div class="label">rows in the cleaned file</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">2&ndash;3 hrs</div>
+        <div class="label">of manual work this would take by hand</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What was wrong with the original list</h2>
+    <p>This is the kind of contact list you get when a handful of different people (the owner, a part-time helper, maybe an old subcontractor) have all typed entries into a spreadsheet over a few years, with no rules about how to format anything.</p>
+    <ul class="findings">
+      <li><strong>Duplicate customers.</strong> Twenty rows were flat-out duplicates of someone already in the list, often under slightly different names, phone formats, or email typos.</li>
+      <li><strong>Inconsistent name formatting.</strong> Some names in ALL CAPS, some lowercase, some with stray leading or trailing spaces.</li>
+      <li><strong>Phone numbers in six different formats.</strong> Dashes, dots, parentheses, no punctuation, and a few with a stray "1-" in front.</li>
+      <li><strong>Dates in five different formats in the same column,</strong> including some that could be quietly misread backwards (day/month versus month/day).</li>
+      <li><strong>Missing information.</strong> About 10% of rows were missing an email, a similar share missing a phone number, and a handful missing a name entirely.</li>
+      <li><strong>Bad emails.</strong> A few entries missing the @ symbol, missing the ".com," or with a typo that would bounce.</li>
+      <li><strong>Nonsense values,</strong> like a negative number in the "services per year" field.</li>
+      <li><strong>Inconsistent category values,</strong> such as "referral," "Referral," and "REFERRAL" all meaning the same thing.</li>
+    </ul>
+    <p>None of this is unusual. It's what almost any small business list looks like after a few years of real-world use with no data entry standards.</p>
+  </section>
+
+  <section>
+    <h2>A look at the data (5 rows out of 200)</h2>
+    <p style="color:var(--slate);font-size:14px;">Same customers, before and after. Full files run 200 rows before, 180 after.</p>
+
+    <p class="before-label">Before</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Phone</th><th>Lead source</th><th>Status</th><th>Date added</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Kimberly Green</td><td>kimberlygreen@gmail.com</td><td>1-499-471-7464</td><td>yard sign&nbsp;</td><td>Inactive</td><td>10-2-2025</td></tr>
+          <tr><td>BRANDON ADAMS</td><td>brandon53@yahoo.com</td><td>121.965.6523</td><td>Flyer</td><td>ACTIVE</td><td>2026-10-20</td></tr>
+          <tr><td>Thomas Mitchell</td><td>thomas.mitchell@outlook.com</td><td>&nbsp;908-470-0766</td><td>yard sign&nbsp;</td><td>Inactive</td><td>02/11/2026</td></tr>
+          <tr><td>Barbara Davis</td><td>barbara.davis@aol.com</td><td>&nbsp;744-701-2045</td><td>Yard Sign</td><td>Inactive</td><td>1-1-2023</td></tr>
+          <tr><td>&nbsp;&nbsp;Andrew&nbsp;&nbsp;&nbsp;Wright&nbsp;</td><td>andrew.wright@yahoo.com</td><td>299.606.5307</td><td>Referral</td><td>LEAD</td><td>10/5/2024</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="after-label" style="margin-top:20px;">After</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Phone</th><th>Lead source</th><th>Status</th><th>Date added</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Kimberly Green</td><td>kimberlygreen@gmail.com</td><td>(499) 471-7464</td><td>Yard Sign</td><td>Inactive</td><td>2025-10-02</td></tr>
+          <tr><td>Brandon Adams</td><td>brandon53@yahoo.com</td><td>(121) 965-6523</td><td>Flyer</td><td>Active</td><td>2026-10-20</td></tr>
+          <tr><td>Thomas Mitchell</td><td>thomas.mitchell@outlook.com</td><td>(908) 470-0766</td><td>Yard Sign</td><td>Inactive</td><td>2026-02-11</td></tr>
+          <tr><td>Barbara Davis</td><td>barbara.davis@aol.com</td><td>(744) 701-2045</td><td>Yard Sign</td><td>Inactive</td><td>2023-01-01</td></tr>
+          <tr><td>Andrew Wright</td><td>andrew.wright@yahoo.com</td><td>(299) 606-5307</td><td>Referral</td><td>Lead</td><td>2024-10-05</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it was fixed</h2>
+    <ol class="steps-list">
+      <li><strong>Standardize formatting first.</strong> Every name, phone number, date, and category value rewritten into one consistent format.</li>
+      <li><strong>Validate the fields that matter most.</strong> Every email checked against a real email pattern. Anything that couldn't possibly be a working address was flagged rather than guessed at or silently deleted.</li>
+      <li><strong>Find and remove duplicates.</strong> Records matched by email first, then by name plus phone number, so near-duplicates from typos or reformatting were still caught.</li>
+      <li><strong>Flag, don't fabricate.</strong> Missing or clearly wrong information (a negative quantity, an invalid email, a date that couldn't be parsed) got marked in a "needs review" column instead of a made-up value.</li>
+      <li><strong>Sanity-check the result.</strong> The final count, duplicate count, and flagged-row count were reviewed by hand before calling it done.</li>
+    </ol>
+    <p>The result is a list ready to load into a CRM, mail merge tool, or spreadsheet without the import choking on bad phone numbers or double-counting the same customer twice.</p>
+  </section>
+
+  <section>
+    <h2>The honest numbers</h2>
+    <div class="note">
+      200 rows in, 180 rows out. Twenty rows were removed as duplicates. Every phone number and date was reformatted to one consistent style, every email was checked, and rows with missing or unverifiable information were flagged in a "needs review" column rather than guessed at. A business owner doing this by hand is realistically looking at 2 to 3 hours of focused, tedious work for a list this size. This sample was made with invented data for demonstration only, no real customer information was used.
+    </div>
+  </section>
+
+  <div class="cta">
+    <a href="index.html#contact" class="btn">Send us your own messy list</a>
+  </div>
+
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    &copy; 2026 BackofficeFix. Fixed-price data cleanup, reporting, and workflow automation for small businesses.
+  </div>
+</footer>
+
+</body>
+</html>
