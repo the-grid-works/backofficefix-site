@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample monthly report | BackofficeFix</title>
+<meta name="description" content="A sample monthly report for a fictional estate planning firm. Illustrative numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--bg2:#0a101d;--surf:#0e1626;--surf2:#131d33;--line:rgba(201,164,92,.22);--line2:rgba(243,236,220,.10);--ivory:#f3ecdc;--text:#d8d2c3;--mute:#a9a395;--gold:#c9a45c;--gold-b:#e6c77f;--gold-d:#9a7a3a;--ink:#0a0f1c;--ok:#8fc7a0;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:18px;--shadow:0 30px 60px -28px rgba(0,0,0,.8),0 2px 0 rgba(255,255,255,.02) inset}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-variant-numeric:lining-nums;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden;background-image:radial-gradient(900px 500px at 85% -5%,rgba(201,164,92,.10),transparent 60%),radial-gradient(700px 600px at -10% 18%,rgba(40,70,140,.18),transparent 60%);background-repeat:no-repeat}
+img,svg{display:block;max-width:100%}
+a{color:var(--gold-b)}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);color:var(--ivory);font-weight:600;line-height:1.05;letter-spacing:-.01em;overflow-wrap:anywhere}
+p,li,td,th,label{overflow-wrap:anywhere}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 22px}
+section{padding:56px 0;position:relative}
+.eyebrow{font:700 12.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);flex:none}
+h1{font-size:clamp(38px,6vw,64px);margin-bottom:18px}
+h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:16px}
+h3{font-size:24px;margin-bottom:8px}
+.lede{font-size:18px;color:var(--text);max-width:720px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold-b);outline-offset:3px}
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:12px 28px;border-radius:999px;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:.01em;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;text-align:center;max-width:100%}
+.btn small{font-weight:600;font-size:13px;opacity:.82;letter-spacing:0;line-height:1.3}
+.btn-gold{background:linear-gradient(180deg,var(--gold-b),var(--gold));color:var(--ink);box-shadow:0 14px 34px -14px rgba(230,199,127,.7)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 20px 40px -14px rgba(230,199,127,.8)}
+.btn-ghost{background:transparent;color:var(--ivory);border-color:var(--line)}
+.btn-ghost:hover{background:rgba(201,164,92,.1)}
+.btn-sm{min-height:44px;padding:8px 18px;font-size:14.5px;flex-direction:row}
+.nav{position:sticky;top:0;z-index:30;background:rgba(7,11,20,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ivory);text-decoration:none;font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.01em;white-space:nowrap}
+.nav-links{display:none;gap:22px}
+.nav-links a{color:var(--text);text-decoration:none;font-weight:600;font-size:14.5px;min-height:44px;display:flex;align-items:center}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--gold-b)}
+@media(min-width:1000px){.nav-links{display:flex}}
+footer{border-top:1px solid var(--line2);padding:42px 0 54px;color:var(--mute);font-size:15px}
+footer p{max-width:760px}
+footer a{color:var(--gold-b)}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:18px}
+.flinks a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+.card{background:linear-gradient(180deg,var(--surf2),var(--surf));border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow)}
+.tag{display:inline-block;font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-b);border:1px solid var(--line);border-radius:999px;padding:8px 12px;line-height:1.3}
+@media(max-width:600px){section{padding:44px 0}.wrap{padding:0 18px}.btn{width:100%}.card{padding:22px 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tblcard{padding:10px 18px}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:15px}
+th{text-align:left;font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:16px 12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.grid2{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:900px){.grid2{grid-template-columns:1fr 1.1fr}}
+.stats{display:grid;gap:18px}
+.stats div{display:flex;flex-direction:column;border-bottom:1px solid var(--line2);padding-bottom:16px}
+.stats div:last-child{border:0;padding:0}
+.stats b{font:700 12.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.big{font-family:var(--serif);font-size:56px;line-height:1.1;color:var(--ivory);font-weight:600}
+.sub{color:var(--mute);font-size:15px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.note{color:var(--mute);font-size:14px;margin-top:8px}
+.plain{list-style:none;display:grid;gap:12px}
+.plain li{padding-left:26px;position:relative}
+.plain li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:2px;background:var(--gold)}
+.note-card{border-color:var(--gold-d)}
+@media print{
+  body{background:#fff!important;color:#111}
+  .nav,footer .flinks,#print,.btn,section:last-of-type{display:none!important}
+  .card{background:#fff!important;box-shadow:none;border:1px solid #bbb}
+  h1,h2,h3,.big{color:#111!important}
+  td,th,.sub,.note,.lede,p,li{color:#222!important}
+  .tag{color:#222;border-color:#999}
+}
+
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BackofficeFix, home">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8" stroke="#c9a45c" stroke-width="1.6"/><path d="M11 9h5.5a3.5 3.5 0 0 1 0 7H11zM11 16h6.5a3.5 3.5 0 0 1 0 7H11z" stroke="#e6c77f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      BackofficeFix
+    </a>
+    <nav class="nav-links" aria-label="Pages">
+      <a href="index.html">Estate planning pack</a>
+      <a href="company.html">Company</a>
+      <a href="agreement.html">Agreement</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="report.html" aria-current="page">Sample report</a>
+      <a href="exit-kit.html">Exit kit</a>
+    </nav>
+    <a class="btn btn-gold btn-sm" href="mailto:peter@backofficefix.com?subject=First%20page%20for%20approval">Email us</a>
+  </div>
+</header>
+<main>
+<section>
+  <div class="wrap">
+    <p class="tag">Sample for a fictional firm. Illustrative numbers.</p>
+    <div style="height:18px"></div>
+    <div class="eyebrow">Monthly report</div>
+    <h1><span id="firm">Example Estate Law</span>, <span id="city">Austin, TX</span></h1>
+    <p class="lede">Report for November 2026. Everything below was approved by your attorney before it went live. This is the page you can print and keep.</p>
+    <div style="height:22px"></div>
+    <button type="button" class="btn btn-ghost btn-sm" id="print">Print this report</button>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>What went live</h2>
+    <p class="lede" style="margin-bottom:22px">Seven items this month: 2 pages, 4 profile posts, and review replies. Each shows the day it was published and who approved it.</p>
+    <div class="card tblcard">
+      <div class="tscroll" data-scroll role="region" aria-label="Items published" tabindex="0">
+      <table>
+        <thead><tr><th>Item</th><th>Type</th><th>Published</th><th>Approved by</th></tr></thead>
+        <tbody>
+          <tr><td>Wills and Trusts in <span class="cityref">Austin, TX</span></td><td>Page</td><td>Nov 6</td><td>J.M., Nov 5</td></tr>
+          <tr><td>Probate in <span class="cityref">Austin, TX</span></td><td>Page</td><td>Nov 6</td><td>J.M., Nov 5</td></tr>
+          <tr><td>"Did life change this year? Your will may need a look."</td><td>Profile post</td><td>Nov 7</td><td>J.M., Nov 5</td></tr>
+          <tr><td>"Where is everything? A checklist for your family."</td><td>Profile post</td><td>Nov 14</td><td>J.M., Nov 12</td></tr>
+          <tr><td>"Who should be your executor? Three questions."</td><td>Profile post</td><td>Nov 21</td><td>R.T., Nov 19</td></tr>
+          <tr><td>"Trusts and wills are not the same thing."</td><td>Profile post</td><td>Nov 28</td><td>J.M., Nov 26</td></tr>
+          <tr><td>Replies to 3 new reviews (none confirms anyone was a client)</td><td>Review replies</td><td>Nov 9, 18, 24</td><td>J.M., same day</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Your Google Business Profile</h2>
+    <p class="lede" style="margin-bottom:22px">This month compared with last month, from your own profile.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="stats">
+          <div><b>Calls</b><span class="big">17</span><span class="sub">last month 12</span></div>
+          <div><b>Website clicks</b><span class="big">41</span><span class="sub">last month 33</span></div>
+          <div><b>Direction requests</b><span class="big">9</span><span class="sub">last month 10</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 420 250" role="img" aria-labelledby="chart-t chart-d" id="chart">
+          <title id="chart-t">Illustrative bar chart</title>
+          <desc id="chart-d">Calls 12 then 17, website clicks 33 then 41, direction requests 10 then 9, last month versus this month. Illustrative numbers.</desc>
+          <g stroke="#f3ecdc" stroke-opacity=".12"><line x1="30" y1="200" x2="410" y2="200"/><line x1="30" y1="150" x2="410" y2="150"/><line x1="30" y1="100" x2="410" y2="100"/><line x1="30" y1="50" x2="410" y2="50"/></g>
+          <!-- scale: 1 unit = 3.6px -->
+          <g fill="#6b7288"><rect x="52" y="157" width="34" height="43" rx="3"/><rect x="170" y="81" width="34" height="119" rx="3"/><rect x="288" y="164" width="34" height="36" rx="3"/></g>
+          <g fill="#c9a45c"><rect x="90" y="139" width="34" height="61" rx="3"/><rect x="208" y="52" width="34" height="148" rx="3"/><rect x="326" y="168" width="34" height="32" rx="3"/></g>
+          <g fill="#d8d2c3" font-family="Manrope,sans-serif" font-size="12" text-anchor="middle"><text x="87" y="222">Calls</text><text x="205" y="222">Website clicks</text><text x="323" y="222">Directions</text></g>
+          <g fill="#f3ecdc" font-family="Manrope,sans-serif" font-size="12" font-weight="700" text-anchor="middle"><text x="69" y="150">12</text><text x="107" y="132">17</text><text x="187" y="74">33</text><text x="225" y="45">41</text><text x="305" y="157">10</text><text x="343" y="161">9</text></g>
+        </svg>
+        <div class="legend"><span><i style="background:#6b7288"></i>Last month</span><span><i style="background:#c9a45c"></i>This month</span></div>
+        <p class="note">Illustrative numbers for a fictional firm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Planned for December</h2>
+    <div class="card">
+      <ul class="plain">
+        <li>2 new pages: "Powers of Attorney in <span class="cityref">Austin, TX</span>" and "Estate Planning for Blended Families".</li>
+        <li>4 profile posts, one each week.</li>
+        <li>A draft reply to every new review, within 2 business days.</li>
+        <li>Page titles, schema and internal links updated for the new pages.</li>
+        <li>Drafts to your attorney by the 5th. Nothing goes live until it is approved.</li>
+      </ul>
+    </div>
+    <div style="height:22px"></div>
+    <div class="card note-card">
+      <p><b>Numbers come from your own Google profile. We do not promise any number.</b> Local search takes months, and calls and clicks go up and down for reasons nobody controls.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Want your firm's version?</h2>
+    <p class="lede" style="margin-bottom:22px">Pay nothing until your attorney approves your first page. 599 USD a month after that, month to month.</p>
+    <a class="btn btn-gold" href="mailto:peter@backofficefix.com?subject=First%20page%20for%20approval">Email us for your first page<small>5 founding spots. Cancel any month by email.</small></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="index.html">Estate planning pack</a>
+      <a href="company.html">Company</a>
+      <a href="agreement.html">Agreement</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="report.html">Sample report</a>
+      <a href="exit-kit.html">Exit kit</a>
+    </div>
+    <p>BackofficeFix is a service of Synthetic M2M LLC, 30 N Gould St Pmb 70361, Sheridan WY 82801. <a href="mailto:peter@backofficefix.com">peter@backofficefix.com</a>. We are not a law firm and do not give legal advice.</p>
+  </div>
+</footer>
+<script>
+(function(){
+function clean(v){return String(v||'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,60)}
+var q=new URLSearchParams(location.search),f=clean(q.get('firm')),c=clean(q.get('city'));
+if(f)document.getElementById('firm').textContent=f;
+if(c){document.getElementById('city').textContent=c;[].forEach.call(document.querySelectorAll('.cityref'),function(n){n.textContent=c})}
+document.getElementById('print').addEventListener('click',function(){window.print()});
+})();
+</script>
+
+</body>
+</html>
